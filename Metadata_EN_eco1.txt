@@ -1,0 +1,43 @@
+METADADOS – ECOLOGIA NUMÉRICA 2026
+
+Grupo: AU
+
+Título do projeto: Fatores ambientais locais e a sua influência na densidade de *Armadillidium vulgare*
+
+Ficheiro de dados: eco1.xlsx
+
+DESCRIÇÃO DOS DADOS
+
+Os dados foram recolhidos durante os meses de outubro e novembro de 2026, em dois espaços verdes de Lisboa: Horta FCUL e Jardim do Campo Grande.
+O objetivo da recolha de dados foi avaliar a influência de fatores ambientais locais, nomeadamente o tipo de matéria, a exposição solar e o peso do substrato, na densidade de indivíduos de *Armadillidium vulgare*.
+Cada linha do conjunto de dados corresponde a um quadrado amostral, no qual foram registados a densidade de bichos-da-conta, o tipo de substrato, a exposição solar e o peso do substrato recolhido.
+
+VARIÁVEIS
+
+1. Tipo de matéria
+
+- Descrição: Categoria de substrato: casca de árvore, folhas mortas, solo húmido ou solo seco.
+- Tipo: Variável explicativa categórica nominal.
+- Categorias: Casca de árvore, folhas mortas, solo húmido ou solo seco.
+
+2. Exposição solar
+
+- Descrição: Indica se o quadrado estava diretamente exposto à luz solar
+- Tipo: Variável explicativa categórica binária.
+- Categorias: Sim (com exposição solar) e não (sem exposição solar).
+
+3. Densidade
+
+- Descrição:Densidade de bichos-da-conta.
+- Tipo: Variável resposta quantitativa contínua.
+- Unidade: nº indivíduos/Área quadrado amostral.
+
+4. Peso do substrato
+
+- Descrição: massa do substrato superficial recolhido.
+- Tipo: Variável quantitativa contínua.
+- Unidade: gramas
+
+TRATAMENTO E ANÁLISE DOS DADOS
+
+Os dados foram organizados em Microsoft Excel e analisados em RStudio. O código utilizado para a análise exploratória, representação gráfica e realização dos testes estatísticos encontra-se disponível no ficheiro Quarto (.qmd) presente neste repositório.
