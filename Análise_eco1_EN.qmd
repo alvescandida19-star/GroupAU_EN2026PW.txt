@@ -1,0 +1,87 @@
+---
+title: "Análise_eco1_EN"
+author: "Maria Alves"
+format: docx
+editor: visual
+---
+
+## Análise exploratória de dados do trabalho
+
+```{r}
+library(readxl)
+eco1 <- read_excel("~/Desktop/ECONUMERICA1/eco1.xlsx")
+head(eco1)
+str(eco1)
+dim(eco1)
+```
+
+```{r}
+nr<-nrow(eco1)
+nc<-ncol(eco1)
+dim(eco1)
+```
+
+```{r}
+summary(eco1$densidade)
+mean(eco1$densidade, na.rm = TRUE)
+sd(eco1$densidade, na.rm = TRUE)
+
+summary(eco1$peso_substrato)
+mean(eco1$peso_substrato, na.rm = TRUE)
+sd(eco1$peso_substrato, na.rm = TRUE)
+```
+
+```{r}
+#Gráfico 1: Densidade por Peso do substrato (Y ~ X1)
+library(ggplot2)
+
+ggplot(eco1, aes(x = peso_substrato, y = densidade)) + geom_point(color = "forestgreen",size = 2.5, alpha = 0.6) + geom_smooth(method = "lm",color = "darkgreen",fill = "lightgreen", alpha = 0.3) + labs(
+title = "Densidade em Função do Peso do Substrato", x = "Peso do Substrato (g)", y = "Densidade de indivíduos (Nº/cm²)") +theme_minimal() + theme(plot.title = element_text(size = 16), axis.title = element_text(size = 13))
+
+```
+
+```{r}
+spearman_peso <- cor.test(eco1$peso_substrato,eco1$densidade,method = "spearman",exact = FALSE)
+spearman_peso
+```
+
+```{r}
+#Gráfico 2: Densidade por Exposição solar (Y ~ X2)
+library(ggplot2)
+
+ggplot(eco1, aes(x = exposicao_solar, y = densidade,fill = exposicao_solar)) + geom_boxplot(alpha = 0.7, outlier.shape = NA) + geom_jitter(width = 0.08, size = 2, alpha = 0.7, color = "black") + labs(title = "Densidade por Exposição Solar", x = "Exposição Solar",y = "Densidade de indivíduos (Nº/cm²)") + scale_fill_manual(values = c("não" = "salmon","sim" = "turquoise")) + theme_minimal() + theme(legend.position = "none",plot.title = element_text(size = 16), axis.title = element_text(size = 13))
+
+```
+
+```{r}
+eco1$exposicao_solar <- factor(trimws(tolower(as.character(eco1$exposicao_solar))))
+eco1$densidade <- as.numeric(eco1$densidade)
+
+tapply(eco1$densidade, eco1$exposicao_solar, function(x) {c(n = length(x),media = mean(x, na.rm = TRUE),
+dp = sd(x, na.rm = TRUE),mediana = median(x, na.rm = TRUE),iqr = IQR(x, na.rm = TRUE))})
+
+wilcox_sol <- wilcox.test(densidade ~ exposicao_solar,data = eco1)
+wilcox_sol
+```
+
+```{r}
+#Gráfico 3: Densidade por Tipo de matéria (Y ~ X3)
+
+ggplot(eco1, aes(x = tipo_matéria, y = densidade, fill = tipo_matéria)) + geom_boxplot(alpha = 0.7, outlier.shape = NA) + geom_jitter(width = 0.08, size = 2, alpha = 0.7, color = "black") + labs(title = "Densidade por Tipo de Matéria",x = "Tipo de Substrato", y = "Densidade de indivíduos (Nº/cm²)") +
+scale_fill_manual(values = c("casca árvore" = "salmon","folhas mortas" = "yellowgreen","solo húmido" = "turquoise","solo seco" = "plum")) +theme_minimal() +theme(legend.position = "none", plot.title = element_text(size = 16), axis.title = element_text(size = 13), axis.text.x = element_text(angle = 15, hjust = 1))
+```
+
+```{r}
+eco1$tipo_matéria <- factor(trimws(as.character(eco1$tipo_matéria)))
+eco1$densidade <- as.numeric(eco1$densidade)
+
+estatisticas_mat <- tapply(eco1$densidade,eco1$tipo_matéria,function(x) {c(n = sum(!is.na(x)),media = mean(x, na.rm = TRUE),dp = sd(x, na.rm = TRUE),mediana = median(x, na.rm = TRUE),iqr = IQR(x, na.rm = TRUE))})
+estatisticas_mat
+
+kruskal_mat <- kruskal.test(densidade ~ tipo_matéria,data = eco1)
+kruskal_mat
+
+library(dunn.test)
+dunn_mat <- dunn.test(x = eco1$densidade,g = eco1$tipo_matéria,method = "holm",kw = FALSE,list = TRUE)
+dunn_mat
+```
